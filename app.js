@@ -3,12 +3,6 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 let CFG = null, cleanup = null;
 
-
-/* =========================================================
-   ЛОКАЛЬНА КРИПТОГРАФІЯ
-   Сайт працює без Python API-сервера.
-   ========================================================= */
-
 const UA_ALPHABET = "АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ";
 const POLYBIUS_SYMBOLS = UA_ALPHABET + ".,_";
 const POLYBIUS_SQUARE = Array.from(
