@@ -128,7 +128,6 @@ function polybiusDecrypt(cipher) {
   return out.join('');
 }
 
-/* RSA — BigInt, щоб великі числа не втрачали точність */
 function gcdBigInt(a, b) {
   a = a < 0n ? -a : a;
   b = b < 0n ? -b : b;
