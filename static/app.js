@@ -726,7 +726,7 @@ $('#dout').textContent =
 
   ph.classList.remove('loaded');
 
-  const src = `photo/${photo}`;
+  const src = `/CRYPTO_GRAND_PRIX/photo/${photo}`;
   ph.style.setProperty('--img', `url("${src}")`);
   ph.classList.add('loaded');
 
