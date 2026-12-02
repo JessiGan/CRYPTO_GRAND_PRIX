@@ -416,7 +416,7 @@ const PHOTO = {
 function usePhoto(el, key) {
   if (!el || !PHOTO[key]) return;
 
-  el.style.setProperty('--img', `url("${PHOTO[key]}")`);
+  el.style.setProperty('--img', `url("/CRYPTO_GRAND_PRIX/${PHOTO[key]}")`);
   el.classList.add('loaded');
 }
 
