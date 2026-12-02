@@ -3,12 +3,6 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 let CFG = null, cleanup = null;
 
-
-/* =========================================================
-   ЛОКАЛЬНА КРИПТОГРАФІЯ
-   Сайт працює без Python API-сервера.
-   ========================================================= */
-
 const UA_ALPHABET = "АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ";
 const POLYBIUS_SYMBOLS = UA_ALPHABET + ".,_";
 const POLYBIUS_SQUARE = Array.from(
@@ -407,17 +401,16 @@ setTheme(localStorage.getItem('cgp-theme') || 'Red Bull');
 
 
 /*ФОТО*/
-
 const PHOTO = {
-  home: 'photos/home.jpg',
-  caesar: 'photos/caesar.jpg',
-  vigenere: 'photos/vigenere.jpg',
-  polybius: 'photos/polybius.jpg',
-  rsa: 'photos/rsa.jpg',
-  f1: 'photos/f1.jpg',
-  race: 'photos/race.jpg',
-  driver: 'photos/driver.jpg',
-  garage: 'photos/garage.jpg',
+  home: 'photo/home.jpg',
+  caesar: 'photo/caesar.jpg',
+  vigenere: 'photo/vigenere.jpg',
+  polybius: 'photo/polybius.jpg',
+  rsa: 'photo/rsa.jpg',
+  f1: 'photo/f1.jpg',
+  race: 'photo/race.jpg',
+  driver: 'photo/driver.jpg',
+  garage: 'photo/garage.jpg',
 };
 
 function usePhoto(el, key) {
@@ -733,7 +726,7 @@ $('#dout').textContent =
 
   ph.classList.remove('loaded');
 
-  const src = `photos/${photo}`;
+  const src = `photo/${photo}`;
   ph.style.setProperty('--img', `url("${src}")`);
   ph.classList.add('loaded');
 
