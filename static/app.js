@@ -505,7 +505,7 @@ PAGES.home = () => {
         <p style="color:#cfcfd8"> Гонка: обжени суперників і збирай очки.</p>
         <div><button class="btn" data-go="race">ENTER THE TRACK ▸</button></div></div></section>
       <section class="photo" data-ph="driver" style="min-height:200px"><div class="in">
-        <div class="eyebrow">DRIVER PROFILE / STUDENT</div><h2>ДЖАФАРОВА АМІНА</h2>
+        <div class="eyebrow">DRIVER PROFILE / STUDENT</div><h2>АМІНА</h2>
         <p class="muted" style="font:12px var(--mono)">STUDENT / DRIVER PROFILE</p></div></section>
     </div></div>`;
   tickCount(); timer = setInterval(tickCount, 1000);
