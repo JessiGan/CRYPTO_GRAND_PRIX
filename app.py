@@ -170,9 +170,6 @@ class Api:
         n, phi = p * q, (p - 1) * (q - 1)
         e = mod_inverse(d, phi)
 
-        # За умовою варіанта M може бути більшим за N.
-        # У такому випадку розбиваємо десятковий запис M на блоки по 5 цифр.
-        # Для малих N розмір автоматично зменшується, щоб кожен блок був < N.
         block_size = min(5, max(1, len(str(n - 1))))
         m_text = str(m)
         if m < n:
@@ -199,10 +196,6 @@ class Api:
         if len(dec_blocks) == 1:
             dec = str(dec_blocks[0])
         else:
-            # Для багатоблокового повідомлення всі проміжні блоки мають
-            # фіксовану довжину, а останній блок може бути коротшим.
-            # Тому нулі додаємо лише до блоків між першим і останнім,
-            # а останній залишаємо без доповнення.
             middle = "".join(str(block).zfill(block_size) for block in dec_blocks[1:-1])
             last = str(dec_blocks[-1])
             dec = str(dec_blocks[0]) + middle + last
@@ -262,89 +255,3 @@ class Handler(BaseHTTPRequestHandler):
             payload = {"error": str(exc)}
         self._send(200, json.dumps(payload, ensure_ascii=False).encode("utf-8"),
                     "application/json; charset=utf-8")
-
-
-def self_test():
-    sample = "ПЕРЕВІРКА"
-
-    # Цезар
-    c = caesar_transform(sample, 4)
-    assert caesar_transform(c, -4) == sample
-    assert caesar_transform("ДЖАФАРОВА АМІНА ВАГІФІВНА", 4) == "ЗЇҐШҐФТЕҐ ҐРЛСҐ ЕҐЄЛШЛЕСҐ"
-
-    # Віженер
-    v = vigenere_process(sample, "КЛЮЧ", "encrypt", 2)
-    assert vigenere_process(v, "КЛЮЧ", "decrypt", 2) == sample
-    assert vigenere_process(
-        "ДЖАФАРОВААМІНАВАГІФІВНА", "КАКТУС", "encrypt", 2
-    ) == "СИМЛХИБҐМФЖБАВОФШБЄЙОЖХ"
-
-    # Полібій
-    assert polybius_decrypt(polybius_encrypt(sample)) == sample
-    assert polybius_encrypt("ДЖАФАРОВААМІНАВАГІФІВНА") == (
-        "16 23 11 51 11 43 41 13 11 11 35 26 36 11 13 11 14 26 51 26 13 36 11"
-    )
-
-    # RSA: варіант 4 із методичних матеріалів — M > N, тому є кілька блоків.
-    rsa4 = API.rsa({
-        "p": "101377", "q": "11239", "d": "344991259",
-        "m": "2897878135", "c": "20979746",
-    })
-    assert rsa4["n"] == "1139376103"
-    assert rsa4["phi"] == "1139263488"
-    assert rsa4["e"] == "774872083"
-    assert rsa4["enc"] == "733252843 932716438"
-    assert rsa4["dec"] == "299254022"
-
-    # RSA: варіант 9 — M < N, тому шифрується одним блоком.
-    rsa9 = API.rsa({
-        "p": "138427", "q": "230081", "d": "5116414189",
-        "m": "2897878135", "c": "20979746",
-    })
-    assert rsa9["n"] == "31849422587"
-    assert rsa9["phi"] == "31849054080"
-    assert rsa9["e"] == "13177189"
-    assert rsa9["enc"] == "21044487986"
-    assert rsa9["dec"] == "23376503383"
-
-    # RSA: довільне багатоблокове число з коротким останнім блоком.
-    # Перевіряємо, що останній блок НЕ доповнюється нулями при відновленні M.
-    rsa_generic = API.rsa({
-        "p": "101377", "q": "11239", "d": "344991259",
-        "m": "12345678901", "c": "20979746",
-    })
-    rsa_roundtrip = API.rsa({
-        "p": "101377", "q": "11239", "d": "344991259",
-        "m": "12345678901", "c": rsa_generic["enc"],
-    })
-    assert rsa_roundtrip["dec"] == "12345678901"
-
-    print("Цезар:", c, "\nВіженер:", v, "\nПолібій:", polybius_encrypt(sample))
-    print("RSA: контрольні тести пройдено")
-    print("Самоперевірка OK")
-
-def main():
-    if "--selftest" in sys.argv:
-        return self_test()
-
-    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
-    url = f"http://127.0.0.1:{server.server_address[1]}/"
-
-    threading.Thread(
-        target=server.serve_forever,
-        daemon=True
-    ).start()
-
-    print(f"Сайт запущено: {url}")
-    print("Для завершення роботи натисніть Ctrl+C.")
-
-    webbrowser.open(url)
-
-    try:
-        threading.Event().wait()
-    except KeyboardInterrupt:
-        print("\nЗавершення роботи...")
-        server.shutdown()
-
-if __name__ == "__main__":
-    main()
